@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peso a Peso · Ahorra, gana con IA y automatiza tu dinero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f2f5f1;--surface:#ffffff;--ink:#10272e;--muted:#4d636a;--line:#d3ddd7;--accent:#1f8a66;--coin:#e5a00d;--coin-ink:#3a2800;--deep:#10272e;--deep-ink:#eaf3ee;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a1f;--surface:#132a31;--ink:#eaf3ee;--muted:#9fb5ba;--line:#244049;--accent:#4cc79b;--coin:#f0b429;--coin-ink:#2b1e00;--deep:#071114;--deep-ink:#eaf3ee}}
+:root[data-theme="dark"]{--bg:#0c1a1f;--surface:#132a31;--ink:#eaf3ee;--muted:#9fb5ba;--line:#244049;--accent:#4cc79b;--coin:#f0b429;--coin-ink:#2b1e00;--deep:#071114;--deep-ink:#eaf3ee}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coin);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem}
+.logo{font:800 1.35rem "Bricolage Grotesque",sans-serif;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo i{width:1.5rem;height:1.5rem;border-radius:50%;background:var(--coin);display:inline-block;box-shadow:inset 0 0 0 4px var(--coin),inset 0 0 0 6px var(--coin-ink)}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-weight:500}
+nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--ink)}
+@media(max-width:640px){nav ul{display:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:2.5rem 0 4rem}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);font-weight:800}
+.hero p{color:var(--muted);max-width:34rem;margin:1.2rem 0 1.6rem;font-size:1.15rem}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:.85rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:700}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:.5rem}
+.calc{background:var(--deep);color:var(--deep-ink);border-radius:28px;padding:1.6rem;border:1px solid var(--line)}
+.calc h2{font-size:1.25rem;font-weight:700;margin-bottom:1rem}
+.calc label{display:flex;justify-content:space-between;font-size:.95rem;margin-top:1rem;color:#b8cfc6}
+.calc label b{color:var(--deep-ink)}
+input[type=range]{width:100%;accent-color:var(--coin);margin:.4rem 0 0}
+.total{font:800 clamp(2.3rem,7vw,3.2rem)/1 "Bricolage Grotesque",sans-serif;color:var(--coin);margin:1.4rem 0 .2rem;letter-spacing:-.03em}
+.bar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#244049;margin:.8rem 0 .5rem}
+.bar span{display:block;transition:width .3s}
+.bar .a{background:#7fb8a2}.bar .b{background:var(--coin)}
+.legend{display:flex;gap:1rem;font-size:.85rem;color:#b8cfc6;flex-wrap:wrap}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem}
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(1.9rem,4.5vw,2.8rem);max-width:30rem}
+.lead{color:var(--muted);max-width:38rem;margin:.9rem 0 2.2rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+summary{cursor:pointer;padding:1.05rem 1.3rem;font-weight:700;display:flex;justify-content:space-between;gap:1rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--accent);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 1.3rem 1.2rem;color:var(--muted);max-width:44rem}
+.tips{max-width:48rem}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.2rem}
+.idea{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.idea h3{font-size:1.3rem}
+.idea p{margin:0;color:var(--muted)}
+.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+.chip{font-size:.82rem;font-weight:700;padding:.25rem .65rem;border-radius:99px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.chip.c{background:color-mix(in srgb,var(--coin) 22%,transparent);color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:0 0 2.5rem;padding:0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;background:var(--deep);color:var(--deep-ink);border-radius:16px;padding:1.2rem;position:relative}
+.flow li::before{content:counter(s);display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--coin);color:var(--coin-ink);font-weight:800;margin-bottom:.6rem}
+.flow b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+.flow span{font-size:.92rem;color:#b8cfc6}
+.check{max-width:48rem;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem}
+.check h3{font-size:1.3rem;margin-bottom:.4rem}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:.8rem 0 1rem}
+.prog span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.check label{display:flex;gap:.75rem;padding:.6rem 0;border-top:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.check input{width:1.2rem;height:1.2rem;margin-top:.25rem;accent-color:var(--accent);flex:none}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.note{font-size:.92rem;color:var(--muted);max-width:44rem}
+footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--muted);font-size:.92rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#inicio"><i></i>Peso a Peso</a>
+    <ul><li><a href="#ahorro">Ahorro</a></li><li><a href="#ia">Ganar con IA</a></li><li><a href="#auto">Automatiza</a></li></ul>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div>
+      <h1>Ahorra con método. Gana con IA. Automatiza el resto.</h1>
+      <p>Guías prácticas para ordenar tu dinero, crear ingresos extra con inteligencia artificial y dejar que tus finanzas funcionen solas.</p>
+      <a class="btn" href="#ahorro">Empieza a ahorrar</a><a class="btn alt" href="#ia">Ideas para ganar</a>
+    </div>
+    <div class="calc" aria-labelledby="ct">
+      <h2 id="ct">¿Cuánto crece lo que ahorras?</h2>
+      <label for="m">Ahorro mensual <b id="mv"></b></label>
+      <input id="m" type="range" min="20" max="1500" step="10" value="150">
+      <label for="r">Rentabilidad anual <b id="rv"></b></label>
+      <input id="r" type="range" min="0" max="15" step="0.5" value="6">
+      <label for="y">Años <b id="yv"></b></label>
+      <input id="y" type="range" min="1" max="40" step="1" value="15">
+      <div class="total" id="tot" aria-live="polite"></div>
+      <div class="bar" role="img" aria-label="Proporción entre lo aportado y los intereses"><span class="a" id="ba"></span><span class="b" id="bb"></span></div>
+      <div class="legend"><span><i style="background:#7fb8a2"></i>Aportado: <b id="la"></b></span><span><i style="background:var(--coin)"></i>Intereses: <b id="lb"></b></span></div>
+    </div>
+  </header>
+</div>
+
+<section id="ahorro"><div class="wrap">
+  <h2>Seis hábitos que sí mueven la aguja</h2>
+  <p class="lead">No necesitas ganar más para empezar. Necesitas un sistema que se cumpla sin depender de tu fuerza de voluntad.</p>
+  <div class="tips">
+    <details open><summary>Reparte tu ingreso con la regla 50/30/20</summary><p>Destina cerca de 50 % a necesidades, 30 % a gustos y 20 % a ahorro o deudas. Es un punto de partida: si hoy ahorras 5 %, sube un punto cada mes hasta llegar a tu meta.</p></details>
+    <details><summary>Págate a ti primero</summary><p>Transfiere el ahorro el mismo día que cobras, antes de gastar. Lo que sobra a fin de mes casi nunca alcanza; lo que se aparta primero, sí.</p></details>
+    <details><summary>Haz una auditoría de suscripciones</summary><p>Revisa los últimos tres estados de cuenta y marca cada cobro recurrente. Cancela lo que no usaste en 30 días. Muchas personas recuperan entre 15 y 40 dólares al mes en una tarde.</p></details>
+    <details><summary>Aplica la regla de las 48 horas</summary><p>Antes de cualquier compra no esencial, espera dos días. Si después de ese tiempo sigues queriéndola, compra con calma; si no, acabas de ahorrar.</p></details>
+    <details><summary>Arma un fondo de emergencia</summary><p>Apunta a cubrir de 3 a 6 meses de gastos básicos en una cuenta separada y de fácil acceso. Empieza con un mes: ya reduce mucho el estrés ante imprevistos.</p></details>
+    <details><summary>Compara antes de renovar</summary><p>Internet, seguros, telefonía y créditos suelen subir de precio en silencio. Pide cotizaciones cada año; la diferencia se paga sola.</p></details>
+  </div>
+</div></section>
+
+<section id="ia"><div class="wrap">
+  <h2>Cinco formas de ganar dinero con IA</h2>
+  <p class="lead">La IA no genera ingresos por sí sola: te vuelve más rápido en un servicio que alguien ya quiere pagar. Elige una, ofrécela a diez personas y mejora con lo que aprendas.</p>
+  <div class="ideas">
+    <article class="idea"><h3>Redacción y traducción asistida</h3><p>Textos para webs, correos, fichas de producto y traducciones revisadas por ti. La IA hace el borrador; tú aportas criterio y calidad.</p><div class="meta"><span class="chip">Dificultad: baja</span><span class="chip c">Inversión: casi cero</span></div></article>
+    <article class="idea"><h3>Automatización para pymes</h3><p>Conecta formularios, hojas de cálculo, facturas y mensajes con herramientas como Make, Zapier o n8n. Las pymes pagan por ahorrar horas.</p><div class="meta"><span class="chip">Dificultad: media</span><span class="chip c">Inversión: baja</span></div></article>
+    <article class="idea"><h3>Gestión de contenido y redes</h3><p>Planifica, escribe y programa publicaciones para negocios locales usando IA para ideas, guiones y adaptación de formatos.</p><div class="meta"><span class="chip">Dificultad: baja</span><span class="chip c">Inversión: baja</span></div></article>
+    <article class="idea"><h3>Asistentes de atención al cliente</h3><p>Configura chatbots que respondan preguntas frecuentes por web o WhatsApp para clínicas, tiendas y academias, con un cobro de instalación y mantenimiento mensual.</p><div class="meta"><span class="chip">Dificultad: media</span><span class="chip c">Inversión: media</span></div></article>
+    <article class="idea"><h3>Productos digitales</h3><p>Plantillas de presupuesto, guías, mini cursos o bancos de prompts para un nicho concreto. Se crean una vez y se venden muchas.</p><div class="meta"><span class="chip">Dificultad: media</span><span class="chip c">Inversión: baja</span></div></article>
+  </div>
+  <p class="note" style="margin-top:1.8rem">Los ingresos varían mucho según tu experiencia, tu mercado y tu constancia. Ninguna de estas ideas garantiza resultados: empieza pequeño y valida con clientes reales.</p>
+</div></section>
+
+<section id="auto"><div class="wrap">
+  <h2>Que tu dinero siga un sistema</h2>
+  <p class="lead">Un flujo automático convierte cada ingreso en decisiones ya tomadas. Este es el recorrido más simple:</p>
+  <ol class="flow">
+    <li><b>Llega tu ingreso</b><span>Sueldo o pago de un cliente.</span></li>
+    <li><b>Se aparta el ahorro</b><span>Transferencia automática el mismo día.</span></li>
+    <li><b>Se pagan las cuentas</b><span>Cargos automáticos en fecha fija.</span></li>
+    <li><b>Se invierte lo planificado</b><span>Aporte periódico a tu plan de largo plazo.</span></li>
+    <li><b>Disfrutas el resto</b><span>Gasto libre, sin culpa.</span></li>
+  </ol>
+  <div class="check">
+    <h3>Tu lista de automatización</h3>
+    <div id="pt" class="note">0 de 6 completadas</div>
+    <div class="prog"><span id="pb"></span></div>
+    <label><input type="checkbox"><span>Abrir una cuenta separada solo para ahorro</span></label>
+    <label><input type="checkbox"><span>Programar una transferencia automática el día de pago</span></label>
+    <label><input type="checkbox"><span>Activar alertas de gasto en tu banco o app</span></label>
+    <label><input type="checkbox"><span>Usar una hoja de cálculo conectada para registrar gastos</span></label>
+    <label><input type="checkbox"><span>Pedirle a una IA que clasifique tus gastos del mes y detecte fugas</span></label>
+    <label><input type="checkbox"><span>Crear una automatización que te recuerde revisar tus finanzas cada domingo</span></label>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Peso a Peso</b> es contenido educativo. No es asesoría financiera, legal ni tributaria. Antes de invertir o tomar deudas, consulta a un profesional autorizado y evalúa tu propia situación.</p>
+</div></footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var f=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+  function calc(){
+    var m=+$("m").value,r=+$("r").value,y=+$("y").value,n=y*12,i=r/100/12;
+    var fv=i===0?m*n:m*((Math.pow(1+i,n)-1)/i);
+    var put=m*n,gain=Math.max(0,fv-put);
+    $("mv").textContent=f(m)+" / mes";$("rv").textContent=r+" %";$("yv").textContent=y+(y===1?" año":" años");
+    $("tot").textContent=f(fv);$("la").textContent=f(put);$("lb").textContent=f(gain);
+    var pa=fv>0?put/fv*100:100;$("ba").style.width=pa+"%";$("bb").style.width=(100-pa)+"%";
+  }
+  ["m","r","y"].forEach(function(i){$(i).addEventListener("input",calc)});calc();
+  var boxes=document.querySelectorAll(".check input");
+  function prog(){var d=0;boxes.forEach(function(b){if(b.checked)d++});
+    $("pt").textContent=d+" de "+boxes.length+" completadas";$("pb").style.width=(d/boxes.length*100)+"%";}
+  boxes.forEach(function(b){b.addEventListener("change",prog)});
+})();
+</script>
+</body>
+</html>
